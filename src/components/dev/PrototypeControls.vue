@@ -1,0 +1,97 @@
+<template>
+  <div class="fixed bottom-4 left-4 z-[95] text-sm">
+    <div
+      v-if="open"
+      id="prototype-controls-panel"
+      class="mb-3 w-72 rounded-xl border border-slate-200 bg-white p-4 shadow-2xl"
+      role="region"
+      aria-label="Prototype controls"
+    >
+      <fieldset>
+        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Session</legend>
+        <div class="space-y-1.5">
+          <label v-for="option in sessionOptions" :key="option.value" class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="proto-session" :value="option.value" :checked="session.type === option.value" class="accent-[#277FCB]" @change="setSession(option.value)" />
+            <span class="text-slate-700">{{ option.label }}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-4">
+        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Context</legend>
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="proto-context" :checked="!isPrism" :disabled="isPrismHost" class="accent-[#277FCB]" @change="setPrismContext(false)" />
+            <span class="text-slate-700">Standard PRIME</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="proto-context" :checked="isPrism" :disabled="isPrismHost" class="accent-[#277FCB]" @change="setPrismContext(true)" />
+            <span class="text-slate-700">PRISM Lite</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-4">
+        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Mock API</legend>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input v-model="mockApiSettings.failRequests" type="checkbox" class="accent-[#277FCB]" />
+          <span class="text-slate-700">Simulate API failure</span>
+        </label>
+        <button type="button" class="mt-2 text-xs font-semibold text-[#277FCB] hover:underline" @click="resetData">Reset mock profile data</button>
+      </fieldset>
+
+      <div class="mt-4 border-t border-slate-100 pt-3 space-y-1.5">
+        <router-link :to="{ name: 'learner-profile', query: { muid: 'a1b2c3d4e5' } }" class="block text-xs font-semibold text-[#277FCB] hover:underline">
+          Open profile via MUID email link
+        </router-link>
+        <a :href="prismActivityHref" target="_blank" rel="noopener" class="block text-xs font-semibold text-[#277FCB] hover:underline">
+          Enter via PRISM-flagged activity (new tab)
+        </a>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      :aria-expanded="open"
+      aria-controls="prototype-controls-panel"
+      class="rounded-full bg-slate-900 text-white px-4 py-2 text-xs font-bold uppercase tracking-wide shadow-lg hover:bg-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#277FCB] focus-visible:ring-offset-2"
+      @click="open = !open"
+    >
+      Prototype · {{ session.type }} · {{ isPrism ? 'prism' : 'prime' }}
+    </button>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { useAuth } from '../../composables/useAuth';
+import { usePrismContext } from '../../composables/usePrismContext';
+import { mockApiSettings, resetMockProfile } from '../../services/profileApi';
+
+const open = ref(false);
+const router = useRouter();
+const prismActivityHref = router.resolve({ name: 'activity-frontmatter', params: { id: '9990' } }).href;
+const { session, setSoftLogin, loginFull, logout } = useAuth();
+const { isPrism, isPrismHost, setPrismContext } = usePrismContext();
+
+const sessionOptions = [
+  { value: 'none', label: 'Signed out' },
+  { value: 'muid', label: 'MUID soft login' },
+  { value: 'full', label: 'Full sign-in (Passport)' }
+];
+
+const setSession = (type) => {
+  if (type === 'full') {
+    loginFull();
+    return;
+  }
+  logout();
+  if (type === 'muid') setSoftLogin('a1b2c3d4e5');
+};
+
+const resetData = () => {
+  resetMockProfile();
+  window.location.reload();
+};
+</script>

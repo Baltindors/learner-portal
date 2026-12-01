@@ -50,7 +50,12 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
       </button>
 
-      <div class="w-9 h-9 rounded-full bg-[#3b8cd6] flex items-center justify-center font-bold text-xs cursor-pointer hover:opacity-90 transition-opacity">LS</div>
+      <router-link
+        :to="{ name: 'learner-profile' }"
+        class="w-9 h-9 rounded-full bg-[#3b8cd6] flex items-center justify-center font-bold text-xs hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#065184]"
+        aria-label="Learner Profile"
+        title="Learner Profile"
+      >LS</router-link>
 
       <button class="md:hidden bg-white/10 p-2 rounded-full hover:bg-white/20 transition-all duration-300 w-9 h-9 flex items-center justify-center" title="Menu">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
