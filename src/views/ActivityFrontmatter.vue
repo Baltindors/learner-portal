@@ -73,22 +73,47 @@
 
           <div class="relative z-10 flex flex-col justify-center py-6 px-10">
             <div class="max-w-xl">
-              <h1 class="font-['Inter'] text-2xl md:text-3xl font-extrabold tracking-tight text-[#0F172A] mb-3 leading-tight">
+              <h1 class="font-['Inter'] text-2xl md:text-3xl font-extrabold tracking-tight text-[#0F172A] mb-5 leading-tight">
                 {{ activity.title }}
               </h1>
-              <p v-if="isLiveActivity && activity.liveDate" class="text-sm font-medium text-slate-600 mb-5">
-                {{ activity.liveDate }} at {{ activity.liveStartTime }}
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span v-if="isAccredited" class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
-                    {{ activity.ceAmount }}
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span
+                  v-if="isAccredited"
+                  :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']"
+                >
+                  <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  {{ activity.ceAmount }}
                 </span>
-                <span class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
-                    Released: {{ activity.releaseDate }}
-                </span>
-                <span class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
+
+                <template v-if="isLiveActivity">
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    {{ activity.liveDate }}
+                  </span>
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    {{ activity.liveStartTime }}
+                  </span>
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    {{ activity.participationMode || 'Virtual' }}
+                  </span>
+                </template>
+
+                <template v-else>
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    {{ activity.releaseDate }}
+                  </span>
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    {{ activity.duration || '15:00' }} mins
+                  </span>
+                  <span :class="['inline-flex items-center gap-1.5 rounded-full border bg-white/95 px-3 py-1 text-xs font-semibold text-slate-800 shadow-sm', isPrism ? 'border-[#0b1f5e]' : 'border-[#065184]']">
+                    <svg class="w-3.5 h-3.5 text-[#065184]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0118 0v6M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3v5zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3v5z" /></svg>
                     {{ activity.type }}
-                </span>
+                  </span>
+                </template>
               </div>
             </div>
           </div>
@@ -106,10 +131,17 @@
             <!-- Mobile Header Content -->
             <div class="md:hidden block mb-6">
               <h1 class="text-2xl font-bold mb-4 text-slate-800">{{ activity.title }}</h1>
-               <div class="flex flex-wrap gap-2">
-                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="isAccredited && activity.ceAmount">{{ activity.ceAmount }}</span>
-                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.releaseDate">Released: {{ activity.releaseDate }}</span>
-                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.type">{{ activity.type }}</span>
+              <div class="flex flex-wrap gap-2 mb-2">
+                <span v-if="isAccredited && activity.ceAmount" class="inline-flex items-center gap-1.5 rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.ceAmount }}</span>
+                <template v-if="isLiveActivity">
+                  <span class="inline-flex items-center rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.liveDate }}</span>
+                  <span class="inline-flex items-center rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.liveStartTime }}</span>
+                  <span class="inline-flex items-center rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.participationMode || 'Virtual' }}</span>
+                </template>
+                <template v-else>
+                  <span v-if="activity.releaseDate" class="inline-flex items-center rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.releaseDate }}</span>
+                  <span v-if="activity.type" class="inline-flex items-center rounded-full border border-[#065184] bg-white px-3 py-1 text-xs font-semibold text-slate-800">{{ activity.type }}</span>
+                </template>
               </div>
             </div>
 
@@ -538,25 +570,22 @@
                     </p>
                   </div>
 
-                  <div
-                    v-if="isSoftSignedIn"
-                    class="mt-5 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-3 text-xs text-slate-700"
+                  <p
+                    v-if="isSoftSignedIn && !isSupporterPreview"
+                    class="mt-4 pt-3 border-t border-slate-100 text-center text-xs text-slate-500 leading-snug"
                     role="status"
                   >
-                    <p class="leading-snug">
-                      Continuing via email link as
-                      <span class="font-semibold text-slate-900">{{ obfuscatedSoftEmail }}</span>.
-                    </p>
-                    <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <button
-                        type="button"
-                        class="font-semibold text-[#065184] underline hover:text-[#277FCB] cursor-pointer"
-                        @click="switchFromSoftLogin"
-                      >
-                        Not you? Sign in with another account
-                      </button>
-                    </div>
-                  </div>
+                    {{ isLiveActivity ? 'Registering' : 'Continuing' }} as
+                    <span class="font-semibold text-slate-700">{{ obfuscatedSoftEmail }}</span>
+                    <span class="mx-1.5">&bull;</span>
+                    <button
+                      type="button"
+                      class="font-semibold text-[#065184] underline hover:text-[#277FCB] cursor-pointer"
+                      @click="switchFromSoftLogin"
+                    >
+                      Not you?
+                    </button>
+                  </p>
                 </div>
               </div>
             </div>
