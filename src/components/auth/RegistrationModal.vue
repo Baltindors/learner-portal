@@ -28,16 +28,20 @@
           {{ mode === 'register' ? 'REGISTER' : 'LOG IN' }}
         </h2>
 
-        <div class="mt-4 mb-6 flex items-center justify-center gap-2.5" aria-hidden="true">
+        <p v-if="subtitle && !activity" class="mt-3 text-center text-sm text-slate-600 leading-relaxed">
+          {{ subtitle }}
+        </p>
+
+        <div v-if="activity" class="mt-4 mb-6 flex items-center justify-center gap-2.5" aria-hidden="true">
           <span class="h-3 w-3 rounded-full bg-[#065184]"></span>
           <span class="h-3 w-3 rounded-full bg-[#9cb9db]"></span>
           <span class="h-3 w-3 rounded-full bg-[#9cb9db]"></span>
         </div>
 
         <!-- Activity Summary (adapts for Live vs On-Demand) -->
-        <div class="mb-5">
+        <div v-if="activity" class="mb-5">
           <h3 class="text-base font-extrabold uppercase tracking-tight text-slate-800 leading-snug">
-            {{ activity?.title }}
+            {{ activity.title }}
           </h3>
 
           <template v-if="isLive">
@@ -49,15 +53,15 @@
 
           <template v-else-if="isOnDemand">
             <p class="mt-2 text-sm text-slate-600">
-              On-Demand {{ activity?.type || 'Activity' }}
+              On-Demand {{ activity.type || 'Activity' }}
             </p>
             <p class="mt-0.5 text-sm uppercase tracking-tight text-slate-600">
-              {{ activity?.ceAmount || '0.25 CE' }} · {{ activity?.duration || '15:00' }} MINS · AVAILABLE ON DEMAND
+              {{ activity.ceAmount || '0.25 CE' }} · {{ activity.duration || '15:00' }} MINS · AVAILABLE ON DEMAND
             </p>
           </template>
         </div>
 
-        <hr class="border-slate-200 mb-6" />
+        <hr class="border-slate-200 my-5" />
 
         <!-- Form -->
         <form class="space-y-4" novalidate @submit.prevent="handleSubmit">
@@ -245,6 +249,7 @@ import { usePrismContext } from '../../composables/usePrismContext'
 const props = defineProps({
   open: { type: Boolean, required: true },
   activity: { type: Object, default: null },
+  subtitle: { type: String, default: '' },
   isLive: { type: Boolean, default: false },
   isOnDemand: { type: Boolean, default: true },
   participationMode: { type: String, default: 'On-Site Meeting' },

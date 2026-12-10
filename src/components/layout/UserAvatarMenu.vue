@@ -44,22 +44,30 @@
       </div>
     </template>
 
-    <router-link
+    <button
       v-else
-      :to="{ name: 'login' }"
-      class="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#065184]"
+      type="button"
+      class="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#065184]"
+      @click="loginModalOpen = true"
     >
       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
       </svg>
       Log in
-    </router-link>
+    </button>
+
+    <RegistrationModal
+      :open="loginModalOpen"
+      initial-mode="login"
+      @close="loginModalOpen = false"
+    />
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useAuth } from '../../composables/useAuth'
+import RegistrationModal from '../auth/RegistrationModal.vue'
 
 defineProps({
   buttonClass: {
@@ -71,6 +79,7 @@ defineProps({
 
 const { isFullySignedIn, logout } = useAuth()
 const open = ref(false)
+const loginModalOpen = ref(false)
 const menuRef = ref(null)
 
 const handleLogout = () => {
