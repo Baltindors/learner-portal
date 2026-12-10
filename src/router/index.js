@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { profileRoutes, withPrefix } from './profileRoutes'
 import { useAuth } from '../composables/useAuth'
 import { usePrismContext, syncPrismFromRoute } from '../composables/usePrismContext'
+import { syncSupporterPreviewFromRoute } from '../composables/useSupporterPreview'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -56,6 +57,7 @@ function loginRedirectFor(to) {
 // Runs before async route components resolve, so a blocked profile view is never loaded or fetched.
 router.beforeEach((to, from) => {
   syncPrismFromRoute(to, from)
+  syncSupporterPreviewFromRoute(to)
 
   const { muid, ...query } = to.query
   if (muid !== undefined) {

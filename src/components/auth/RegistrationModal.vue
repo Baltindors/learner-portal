@@ -193,13 +193,10 @@
               <button
                 type="button"
                 class="text-sm text-[#1a66b3] underline hover:text-[#065184] cursor-pointer"
-                @click="forgotMessage = true"
+                @click="openPasswordRecovery"
               >
                 Forgot password?
               </button>
-              <p v-if="forgotMessage" class="mt-1.5 text-xs text-slate-600">
-                If an account exists for that email, reset instructions have been sent (prototype simulation).
-              </p>
             </div>
 
             <button
@@ -236,6 +233,124 @@
                 Start here
               </button>
             </template>
+          </p>
+        </template>
+
+        <!-- STEP: PASSWORD RECOVERY -->
+        <template v-else-if="step === 'recovery'">
+          <h2
+            :id="headingId"
+            :class="[
+              'text-center text-xl font-extrabold uppercase tracking-wide',
+              isPrism ? 'text-[#0b1f5e]' : 'text-[#1a3668]'
+            ]"
+          >
+            PASSWORD RECOVERY
+          </h2>
+
+          <!-- Branded Hero Lockup -->
+          <div v-if="!isPrism" class="my-6 flex flex-col sm:flex-row items-center justify-center gap-6 px-2">
+            <!-- Medical Learning Laptop Illustration -->
+            <div class="w-40 shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 180 120" class="w-full h-auto drop-shadow-sm">
+                <rect x="22" y="10" width="136" height="84" rx="8" fill="#1e293b" />
+                <rect x="28" y="16" width="124" height="72" rx="4" fill="#38bdf8" />
+                <rect x="38" y="28" width="104" height="52" rx="4" fill="#ffffff" />
+                <rect x="46" y="38" width="22" height="32" rx="2" fill="#e0f2fe" />
+                <circle cx="90" cy="54" r="14" fill="#ef4444" opacity="0.9" />
+                <path d="M84 54h12M90 48v12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                <rect x="114" y="40" width="20" height="6" rx="2" fill="#cbd5e1" />
+                <rect x="114" y="50" width="16" height="6" rx="2" fill="#cbd5e1" />
+                <rect x="114" y="60" width="20" height="6" rx="2" fill="#93c5fd" />
+                <path d="M12 96h156l-8 12H20l-8-12z" fill="#cbd5e1" />
+                <rect x="74" y="96" width="32" height="4" rx="2" fill="#94a3b8" />
+              </svg>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-light tracking-[0.18em] text-slate-900 leading-none">
+                PR<span class="font-semibold text-[#065184]">I</span>ME
+              </div>
+              <p class="mt-3 text-xs italic leading-relaxed text-[#065184] max-w-[190px] mx-auto">
+                Advancing the science of learning and behavior change in health care
+              </p>
+            </div>
+          </div>
+
+          <div v-else class="my-6 flex flex-col items-center justify-center text-center px-2">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl font-light tracking-wide lowercase text-[#0b1f5e]">prism</span>
+              <img :src="prismLogoSrc" width="40" height="34" alt="" class="h-[34px] w-[40px]" />
+            </div>
+            <p class="mt-3 text-xs italic leading-relaxed text-[#0b1f5e]/80 max-w-[240px]">
+              Continuing education &amp; clinical learning
+            </p>
+          </div>
+
+          <hr class="border-slate-200 mb-5" />
+
+          <p class="text-sm text-slate-700 mb-4">
+            Enter email address associated with your {{ isPrism ? 'PRISM' : 'PRIME' }} account.
+          </p>
+
+          <form class="space-y-4" novalidate @submit.prevent="handleRecoverySubmit">
+            <div>
+              <div class="relative">
+                <label
+                  for="recovery-email"
+                  :class="[
+                    'pointer-events-none absolute left-3 bg-white px-1 transition-all',
+                    email || emailFocused ? '-top-2.5 text-xs' : 'top-3.5 text-sm',
+                    emailError ? 'text-red-600' : 'text-slate-500'
+                  ]"
+                >
+                  email <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="recovery-email"
+                  v-model.trim="email"
+                  type="email"
+                  autocomplete="email"
+                  :class="[
+                    'w-full rounded-md border px-3.5 py-3 text-sm text-slate-800 outline-none transition-colors',
+                    emailError
+                      ? 'border-red-500 focus:border-red-600'
+                      : 'border-slate-400 focus:border-[#065184]'
+                  ]"
+                  @focus="emailFocused = true"
+                  @blur="emailFocused = false"
+                  @input="emailError = ''"
+                />
+              </div>
+              <p v-if="emailError" class="mt-1 text-xs text-red-600">{{ emailError }}</p>
+            </div>
+
+            <div
+              v-if="recoverySent"
+              class="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800"
+              role="status"
+            >
+              Recovery email sent to <strong>{{ email }}</strong>. Please check your inbox for reset instructions.
+            </div>
+
+            <button
+              type="submit"
+              :class="[
+                'w-full rounded-md py-3 text-sm font-bold text-white shadow-sm transition-colors cursor-pointer',
+                isPrism ? 'bg-[#0b1f5e] hover:bg-[#142c7a]' : 'bg-[#1565c0] hover:bg-[#0d47a1]'
+              ]"
+            >
+              Send recovery email
+            </button>
+          </form>
+
+          <p class="mt-5 text-center">
+            <button
+              type="button"
+              class="text-sm text-[#1a66b3] underline hover:text-[#065184] cursor-pointer"
+              @click="backToLogin"
+            >
+              I have my password.
+            </button>
           </p>
         </template>
 
@@ -335,27 +450,7 @@
               </div>
             </div>
 
-            <!-- Industry Exclusion Notice -->
-            <div
-              v-if="isIndustryUser"
-              class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
-              role="status"
-            >
-              <p class="font-bold text-amber-950 mb-1">
-                {{ isAccredited ? 'Not Eligible for CME/CE Credit' : 'Survey Not Required' }}
-              </p>
-              <p class="text-xs leading-relaxed text-amber-900/90">
-                <template v-if="isAccredited">
-                  Because your practice setting is listed as <strong>Industry</strong>, you are not eligible to earn CME/CE credit for this activity and are excluded from completing the pre- and post-activity surveys. You may still participate in the educational content.
-                </template>
-                <template v-else>
-                  Because your practice setting is listed as <strong>Industry</strong>, you are excluded from completing the pre- and post-activity surveys. You may still participate in the educational content.
-                </template>
-              </p>
-            </div>
-
-            <template v-if="!isIndustryUser">
-              <div v-for="q in activeQuestions" :key="q.id">
+            <div v-for="q in activeQuestions" :key="q.id">
               <p class="text-[15px] font-semibold text-slate-900 leading-snug mb-3">
                 {{ q.prompt }}
               </p>
@@ -390,7 +485,6 @@
                 </button>
               </div>
             </div>
-            </template>
           </div>
 
           <p v-if="surveyError" class="mt-4 text-xs font-medium text-red-600">
@@ -589,7 +683,8 @@ const passwordFocused = ref(false)
 const emailError = ref('')
 const passwordError = ref('')
 const termsError = ref(false)
-const forgotMessage = ref(false)
+const recoverySent = ref(false)
+const prismLogoSrc = `${import.meta.env.BASE_URL}prism/prism-icon.png`
 
 const surveyAnswers = ref({})
 const surveyError = ref('')
@@ -669,8 +764,6 @@ const activeQuestions = computed(() =>
 
 const totalDots = computed(() => (props.isLive ? 3 : 2))
 
-const isIndustryUser = computed(() => profileForm.value.setting === 'Industry')
-
 const isProfileStepComplete = computed(() =>
   Boolean(
     profileForm.value.profession &&
@@ -680,10 +773,6 @@ const isProfileStepComplete = computed(() =>
 )
 
 const surveyProgress = computed(() => {
-  if (isIndustryUser.value) {
-    if (!needsProfileDetails.value) return 100
-    return isProfileStepComplete.value ? 100 : 0
-  }
   const questionCount = activeQuestions.value.length
   const total = questionCount + (needsProfileDetails.value ? 1 : 0)
   if (!total) return 0
@@ -706,8 +795,33 @@ const resetErrors = () => {
   emailError.value = ''
   passwordError.value = ''
   termsError.value = false
-  forgotMessage.value = false
+  recoverySent.value = false
   surveyError.value = ''
+}
+
+const openPasswordRecovery = () => {
+  resetErrors()
+  step.value = 'recovery'
+}
+
+const backToLogin = () => {
+  resetErrors()
+  mode.value = 'login'
+  step.value = 'auth'
+}
+
+const handleRecoverySubmit = () => {
+  emailError.value = ''
+  recoverySent.value = false
+  if (!email.value) {
+    emailError.value = 'This field is required'
+    return
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+    emailError.value = 'Please enter a valid email address'
+    return
+  }
+  recoverySent.value = true
 }
 
 const switchMode = (nextMode) => {
@@ -781,14 +895,12 @@ const handleSurveySubmit = () => {
     return
   }
 
-  if (!isIndustryUser.value) {
-    const allAnswered = activeQuestions.value.every(
-      (q) => surveyAnswers.value[q.id] !== undefined
-    )
-    if (!allAnswered) {
-      surveyError.value = 'Please answer all survey questions to continue.'
-      return
-    }
+  const allAnswered = activeQuestions.value.every(
+    (q) => surveyAnswers.value[q.id] !== undefined
+  )
+  if (!allAnswered) {
+    surveyError.value = 'Please answer all survey questions to continue.'
+    return
   }
 
   if (needsProfileDetails.value) {

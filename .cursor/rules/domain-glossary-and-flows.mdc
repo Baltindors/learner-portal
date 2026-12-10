@@ -17,6 +17,6 @@ alwaysApply: true
 - **Live vs. On-Demand:** Live activities run Auth → Registration Survey → Confirmation Modal (no social share in PRISM). On-demand activities run Auth → Pre-Activity Survey → enter player (no confirmation modal).
 - **MUID soft login:** Only activates on `activity-frontmatter` (not home page); shows obfuscated email disclaimer under the Activity Snapshot CTA with a switch-account action.
 - **Missing Profile Details in Survey:** If `profession`, `specialty` (includes `N/A`), or `setting` is missing, prompt once as the first survey section and permanently save to `mockLearnerProfile`.
-- **Industry setting (`setting === 'Industry'`):** Exclude from pre/post survey questions and show CME ineligibility notice when `isAccredited` is true.
+- **Supporter Preview Link (`?supporter_preview=1`):** Organic visitors cannot bypass surveys (even with `Industry` setting). Only visitors entering via `?supporter_preview=1` (`useSupporterPreview`) bypass surveys without impacting outcomes and see a non-CME-eligible preview notice.
 
 See `docs/ui-glossary-and-flows.md` for full details.

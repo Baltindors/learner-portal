@@ -56,6 +56,10 @@
             <input v-model="mockApiSettings.enforceProfileInSurvey" type="checkbox" class="accent-[#277FCB]" />
             <span class="text-slate-700">Prompt missing profile in survey</span>
           </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input :checked="isSupporterPreview" type="checkbox" class="accent-[#277FCB]" @change="setSupporterPreview($event.target.checked)" />
+            <span class="text-slate-700">Supporter preview link mode</span>
+          </label>
         </div>
         <div class="mt-2 flex flex-col items-start gap-1">
           <button type="button" class="text-xs font-semibold text-[#277FCB] hover:underline cursor-pointer" @click="clearProfileDetails">
@@ -73,6 +77,9 @@
         </router-link>
         <a :href="prismActivityHref" target="_blank" rel="noopener" class="block text-xs font-semibold text-[#277FCB] hover:underline">
           Enter via PRISM-flagged activity (new tab)
+        </a>
+        <a :href="supporterPreviewHref" target="_blank" rel="noopener" class="block text-xs font-semibold text-[#277FCB] hover:underline">
+          Open via supporter preview link (new tab)
         </a>
       </div>
     </div>
@@ -95,14 +102,17 @@ import { useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth';
 import { usePrismContext } from '../../composables/usePrismContext';
 import { useAccreditation } from '../../composables/useAccreditation';
+import { useSupporterPreview } from '../../composables/useSupporterPreview';
 import { mockApiSettings, resetMockProfile, clearProfessionalDetails } from '../../services/profileApi';
 
 const open = ref(false);
 const router = useRouter();
 const prismActivityHref = router.resolve({ name: 'activity-frontmatter', params: { id: '9990' } }).href;
+const supporterPreviewHref = router.resolve({ name: 'activity-frontmatter', params: { id: '27261' }, query: { supporter_preview: '1' } }).href;
 const { session, setSoftLogin, loginFull, logout } = useAuth();
 const { isPrism, isPrismHost, setPrismContext } = usePrismContext();
 const { isAccredited, setAccredited } = useAccreditation();
+const { isSupporterPreview, setSupporterPreview } = useSupporterPreview();
 
 const sessionOptions = [
   { value: 'none', label: 'Signed out' },

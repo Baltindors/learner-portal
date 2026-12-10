@@ -46,12 +46,12 @@ This guide maps domain terminology used during prototyping directly to the files
   - Only activates at the **Frontmatter** (`activity-frontmatter`) level—never on the Home page.
   - Displays an obfuscated email disclaimer under the Activity Snapshot CTA (`"Continuing via email link as l***z@primeinc.org."`) with a **"Not you? Sign in with another account"** action that clears the soft login and opens the Login modal.
 
-### 4. One-Time Missing Profile Details & Industry Exclusion
+### 4. One-Time Missing Profile Details & Supporter Preview Link
 - **Missing Profile Details (`profession`, `specialty`, `setting`):**
   - Controlled by the **Prompt missing profile in survey** setting in `PrototypeControls.vue` (`mockApiSettings.enforceProfileInSurvey`).
   - If any of the 3 fields is missing on the learner's profile, a special **One-Time Profile Update** section appears as the first item of the survey.
   - Submitting permanently updates the learner's profile (`saveProfileDetailsSync` in `src/services/profileApi.js`) so they are never asked again.
   - `N/A` is included as a valid **Specialty** option (`src/data/profileOptions.js`).
-- **Industry Setting (`setting === 'Industry'`):**
-  - Learners with **Industry** as their practice setting are excluded from answering pre- and post-activity survey questions.
-  - If the activity offers CME (`isAccredited` is `true`), they are explicitly informed that they are **not eligible for CME/CE credit**, while still being allowed to participate in the educational content.
+- **Supporter Preview Link (`?supporter_preview=1`):**
+  - Organic visitors have **no way to bypass** pre- or post-activity surveys (even if they select `Industry` as their setting).
+  - Instead, grant supporters receive a unique link parameter (`?supporter_preview=1`, managed by `src/composables/useSupporterPreview.js`). Entering via that link activates **Supporter Preview Mode**, bypassing surveys so outcomes data is not impacted and displaying a clear notice that the preview is not eligible for CME/CE credit when the activity is accredited.

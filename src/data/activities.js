@@ -16,8 +16,6 @@ export const mockActivities = [
     duration: "1 hour",
     therapeuticAreas: ["Oncology"],
     progress: 0,
-    totalEpisodes: 1,
-    currentEpisode: 1,
     inLibrary: false,
     thumbnail: "https://media.primeinc.org/images/courses/27DR261.jpg?width=640&optimize=medium&auto=webp",
     fundingDisclosure: "This activity is provided by PRIME Education. There is no fee to participate. This activity is supported by an educational grant from Pfizer Inc.",

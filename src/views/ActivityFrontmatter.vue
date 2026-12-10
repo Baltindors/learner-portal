@@ -2,33 +2,64 @@
   <div class="relative min-h-screen bg-slate-50 flex flex-col md:flex-row w-full" v-if="activity">
     
     <!-- Left Navigation Rail -->
-    <nav class="hidden md:flex flex-col items-center w-20 border-r border-slate-200 bg-white shadow-sm fixed top-0 left-0 h-screen z-10 pt-20">
-      <div class="flex flex-col gap-8 flex-grow">
-        <a href="#overview" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
-          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-          <span class="text-[9px] font-bold uppercase tracking-widest text-[#277FCB]">Overview</span>
+    <nav class="hidden md:flex flex-col w-24 border-r border-slate-200 bg-[#f8f9fa] shadow-sm fixed top-0 left-0 h-screen z-10 pt-16">
+      <div class="flex flex-col divide-y divide-slate-200 border-b border-slate-200">
+        <a
+          href="#overview"
+          :class="[
+            'flex flex-col items-center justify-center gap-1.5 py-5 px-2 transition-colors hover:bg-white group',
+            isPrism ? 'text-[#0b1f5e]' : 'text-[#065184]'
+          ]"
+        >
+          <svg class="w-7 h-7 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path stroke-linecap="round" stroke-linejoin="round" d="M14.8 9.2l-1.6 4.8-4.8 1.6 1.6-4.8 4.8-1.6z" /></svg>
+          <span class="text-xs font-medium text-center leading-tight">Overview</span>
         </a>
-        <a v-if="isAccredited" href="#cme" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
-          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
-          <span class="text-[9px] font-bold uppercase tracking-widest mt-1">CME</span>
+        <a
+          v-if="isAccredited"
+          href="#cme"
+          :class="[
+            'flex flex-col items-center justify-center gap-1.5 py-5 px-2 transition-colors hover:bg-white group',
+            isPrism ? 'text-[#0b1f5e]' : 'text-[#065184]'
+          ]"
+        >
+          <svg class="w-7 h-7 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" /><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 13.5L8 21l4-2 4 2-1.5-7.5" /></svg>
+          <span class="text-xs font-medium text-center leading-tight">CME</span>
         </a>
-        <a href="#faculty" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
-          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-          <span class="text-[9px] font-bold uppercase tracking-widest mt-1">Faculty</span>
+        <a
+          href="#faculty"
+          :class="[
+            'flex flex-col items-center justify-center gap-1.5 py-5 px-2 transition-colors hover:bg-white group',
+            isPrism ? 'text-[#0b1f5e]' : 'text-[#065184]'
+          ]"
+        >
+          <svg class="w-7 h-7 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 8.2-7 9-4-.8-7-4.5-7-9V7l7-4z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v6M9 11h6" /></svg>
+          <span class="text-xs font-medium text-center leading-tight">Faculty</span>
         </a>
-        <a href="#agenda" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
-          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-          <span class="text-[9px] font-bold uppercase tracking-widest mt-1">Agenda</span>
+        <a
+          href="#agenda"
+          :class="[
+            'flex flex-col items-center justify-center gap-1.5 py-5 px-2 transition-colors hover:bg-white group',
+            isPrism ? 'text-[#0b1f5e]' : 'text-[#065184]'
+          ]"
+        >
+          <svg class="w-7 h-7 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+          <span class="text-xs font-medium text-center leading-tight">Agenda</span>
         </a>
-        <a href="#goals" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
-          <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-          <span class="text-[9px] font-bold uppercase tracking-widest mt-1">Goals</span>
+        <a
+          href="#goals"
+          :class="[
+            'flex flex-col items-center justify-center gap-1.5 py-5 px-2 transition-colors hover:bg-white group',
+            isPrism ? 'text-[#0b1f5e]' : 'text-[#065184]'
+          ]"
+        >
+          <svg class="w-7 h-7 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2" /></svg>
+          <span class="text-xs font-medium text-center leading-tight">Learning Objectives</span>
         </a>
       </div>
     </nav>
 
     <!-- Main Content Area -->
-    <div class="flex-grow flex flex-col md:ml-20">
+    <div class="flex-grow flex flex-col md:ml-24">
       
       <!-- Banner / Header Area -->
       <div class="container mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-4">
@@ -80,6 +111,54 @@
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.releaseDate">Released: {{ activity.releaseDate }}</span>
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.type">{{ activity.type }}</span>
               </div>
+            </div>
+
+            <!-- Live Registration Confirmation Card (shown after registering) -->
+            <div
+              v-if="isLiveActivity && isRegisteredForLive"
+              class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div class="flex items-center gap-2.5 border-b-2 border-[#065184] pb-2.5 mb-5">
+                <svg class="w-5 h-5 text-[#065184]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                <h2 class="text-sm font-bold text-slate-900">Registration Confirmation</h2>
+              </div>
+
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 rounded-full border-2 border-[#277FCB] bg-sky-50/40 flex items-center justify-center text-[#277FCB] shrink-0">
+                  <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Event starts in</p>
+                  <p class="text-xl font-extrabold text-slate-900 leading-tight">{{ daysUntilEvent }} days</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-sm text-slate-700 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>{{ activity.liveDate }} at {{ activity.liveStartTime }}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span>Participation Mode: <strong class="font-bold text-slate-900">{{ activity.participationMode || 'Virtual' }}</strong></span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="text-xs text-slate-600 underline hover:text-red-600 transition-colors cursor-pointer"
+                @click="cancelLiveRegistration"
+              >
+                Cancel Registration
+              </button>
             </div>
 
             <!-- Funding Disclosure -->
@@ -251,6 +330,16 @@
               <div class="rounded-lg overflow-hidden shadow-sm border border-slate-300 bg-white flex flex-col">
 
                 <div
+                  v-if="isLiveActivity && isRegisteredForLive"
+                  class="bg-[#00c853] text-white px-4 py-3 flex items-center justify-center gap-2 text-sm font-bold"
+                >
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>You're registered ({{ (activity.participationMode || 'virtual').toLowerCase() }})</span>
+                </div>
+
+                <div
                   v-if="isLiveActivity"
                   class="bg-[#f8f9fa] border-b border-slate-100 px-5 py-3.5 flex items-center justify-center"
                 >
@@ -279,7 +368,7 @@
                       <div class="font-bold text-slate-900">Free</div>
                     </div>
 
-                    <div v-if="isAccredited && activity.credits?.length" class="mb-5">
+                    <div v-if="isAccredited && activity.credits?.length && !isRegisteredForLive" class="mb-5">
                       <div class="text-sm font-normal text-slate-600 mb-2">Continue Education Credits:</div>
                       <ul class="space-y-1.5 pl-4 text-xs text-slate-700">
                         <li v-for="credit in activity.credits" :key="credit.audience">
@@ -290,8 +379,10 @@
                     </div>
 
                     <div class="grid grid-cols-[130px_1fr] gap-y-3 gap-x-3 text-sm mb-7 items-center">
-                      <div class="font-normal text-slate-600">Duration:</div>
-                      <div class="font-bold text-slate-900">{{ activity.duration }}</div>
+                      <template v-if="!isRegisteredForLive">
+                        <div class="font-normal text-slate-600">Duration:</div>
+                        <div class="font-bold text-slate-900">{{ activity.duration }}</div>
+                      </template>
 
                       <div class="font-normal text-slate-600">Date:</div>
                       <div class="font-bold text-slate-900">{{ activity.liveDate }}</div>
@@ -330,7 +421,95 @@
                     <div class="font-bold text-slate-900">{{ activity.duration || '15:00' }} mins</div>
                   </div>
 
+                  <!-- Registered Live Countdown + Calendar + Support -->
+                  <template v-if="isLiveActivity && isRegisteredForLive && !isSupporterPreview">
+                    <div class="w-full rounded-lg bg-[#648863] text-white font-bold uppercase tracking-wider text-xs py-3.5 px-4 flex items-center justify-center gap-2 shadow-sm">
+                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span>Event starts in {{ daysUntilEvent }} days</span>
+                    </div>
+
+                    <div class="mt-6">
+                      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2.5">Save to Calendar</p>
+                      <div class="grid grid-cols-3 gap-1.5">
+                        <button
+                          type="button"
+                          class="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
+                          @click="snapshotNotice = 'iCal invite downloaded (prototype)'"
+                        >
+                          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                          Add iCal
+                        </button>
+                        <button
+                          type="button"
+                          class="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
+                          @click="snapshotNotice = 'Opened Google Calendar (prototype)'"
+                        >
+                          <span class="font-bold text-slate-700">G</span>
+                          Add Google
+                        </button>
+                        <button
+                          type="button"
+                          class="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-medium text-slate-700 hover:bg-slate-50 transition-colors whitespace-nowrap cursor-pointer"
+                          @click="snapshotNotice = 'Opened Outlook Calendar (prototype)'"
+                        >
+                          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                          </svg>
+                          Add Outlook
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="mt-6">
+                      <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2.5">Support</p>
+                      <div class="grid grid-cols-2 gap-y-2.5 gap-x-3 text-xs">
+                        <button
+                          type="button"
+                          class="inline-flex items-center gap-1.5 text-[#1a66b3] underline hover:text-[#065184] text-left cursor-pointer"
+                          @click="snapshotNotice = 'System check passed: audio & video ready (prototype)'"
+                        >
+                          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                          </svg>
+                          Test my setup
+                        </button>
+
+                        <button
+                          v-if="!isPrism"
+                          type="button"
+                          class="inline-flex items-center gap-1.5 text-[#1a66b3] underline hover:text-[#065184] text-left cursor-pointer"
+                          @click="snapshotNotice = 'Support ticket form opened (prototype)'"
+                        >
+                          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                          </svg>
+                          Contact support
+                        </button>
+
+                        <button
+                          type="button"
+                          class="col-span-2 inline-flex items-center gap-1.5 text-[#1a66b3] underline hover:text-[#065184] text-left cursor-pointer"
+                          @click="snapshotNotice = 'Confirmation email resent (prototype)'"
+                        >
+                          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                          </svg>
+                          Resend confirmation email
+                        </button>
+                      </div>
+                    </div>
+
+                    <p v-if="snapshotNotice" class="mt-3 text-xs font-medium text-emerald-700">
+                      {{ snapshotNotice }}
+                    </p>
+                  </template>
+
                   <button
+                    v-else
                     @click="startActivity"
                     class="w-full bg-[#215B21] hover:bg-[#194719] text-white font-bold tracking-wider uppercase p-2 rounded-xl transition-colors flex items-center shadow-md cursor-pointer"
                   >
@@ -340,13 +519,24 @@
                       </svg>
                     </span>
                     <span class="flex-1 text-center text-sm pr-5">
-                      {{ isLiveActivity ? (registeredActivityIds.has(activity.id) ? 'Registered · Enter Session' : 'Register') : 'Start Activity' }}
+                      {{ isSupporterPreview ? 'Preview Activity' : isLiveActivity ? 'Register' : 'Start Activity' }}
                     </span>
                   </button>
 
-                  <p v-if="isAccredited" class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
+                  <p v-if="isAccredited && !isSupporterPreview && !(isLiveActivity && isRegisteredForLive)" class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
                     Click above to begin the activity and earn {{ activity.ceAmount }} credits.
                   </p>
+
+                  <div
+                    v-if="isSupporterPreview"
+                    class="mt-5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs text-amber-950"
+                    role="status"
+                  >
+                    <p class="font-bold mb-0.5">Supporter Preview Mode</p>
+                    <p class="leading-snug text-amber-900/90">
+                      You are viewing this activity via a supporter preview link. Pre- and post-activity surveys are bypassed so outcomes data is not impacted<template v-if="isAccredited">, and this preview is not eligible for CME/CE credit</template>.
+                    </p>
+                  </div>
 
                   <div
                     v-if="isSoftSignedIn"
@@ -405,6 +595,7 @@ import { useActivities } from '../composables/useActivities';
 import { useAuth } from '../composables/useAuth';
 import { usePrismContext } from '../composables/usePrismContext';
 import { useAccreditation } from '../composables/useAccreditation';
+import { useSupporterPreview } from '../composables/useSupporterPreview';
 import { mockSegments } from '../data/activities';
 import RegistrationModal from '../components/auth/RegistrationModal.vue';
 
@@ -414,6 +605,7 @@ const { getActivityById, loadActivityAndPlay } = useActivities();
 const { isFullySignedIn, isSoftSignedIn, logout } = useAuth();
 const { isPrism } = usePrismContext();
 const { isAccredited } = useAccreditation();
+const { isSupporterPreview } = useSupporterPreview();
 
 const activity = ref(null);
 const isRegistrationModalOpen = ref(false);
@@ -422,10 +614,31 @@ const registrationInitialStep = ref('auth');
 const registeredActivityIds = ref(new Set());
 const obfuscatedSoftEmail = 'l***z@primeinc.org';
 const showLocalTime = ref(false);
+const snapshotNotice = ref('');
 const localStartTime = computed(() => {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
   return `6:00 PM (${tz})`;
 });
+
+const isRegisteredForLive = computed(
+  () => Boolean(activity.value && registeredActivityIds.value.has(activity.value.id))
+);
+
+const daysUntilEvent = computed(() => {
+  if (!activity.value?.liveDate) return 32;
+  const parsed = Date.parse(activity.value.liveDate);
+  if (Number.isNaN(parsed)) return 32;
+  const diff = Math.ceil((parsed - Date.now()) / (1000 * 60 * 60 * 24));
+  return diff > 0 ? diff : 32;
+});
+
+const cancelLiveRegistration = () => {
+  if (!activity.value) return;
+  const next = new Set(registeredActivityIds.value);
+  next.delete(activity.value.id);
+  registeredActivityIds.value = next;
+  snapshotNotice.value = '';
+};
 
 const isLiveActivity = computed(() => {
   if (activity.value?.isLive) return true;
@@ -455,6 +668,13 @@ const enterActivity = () => {
 
 const startActivity = () => {
   if (!activity.value) return;
+
+  // Supporter preview links bypass registration & pre/post surveys so outcomes are not impacted
+  if (isSupporterPreview.value) {
+    enterActivity();
+    return;
+  }
+
   const alreadyCompleted = registeredActivityIds.value.has(activity.value.id);
   const alreadySignedIn = isFullySignedIn.value || isSoftSignedIn.value;
 
@@ -477,7 +697,9 @@ const switchFromSoftLogin = () => {
 
 const onRegistrationCompleted = ({ isLive }) => {
   if (!activity.value) return;
-  registeredActivityIds.value.add(activity.value.id);
+  const next = new Set(registeredActivityIds.value);
+  next.add(activity.value.id);
+  registeredActivityIds.value = next;
   if (!isLive) {
     enterActivity();
   }
