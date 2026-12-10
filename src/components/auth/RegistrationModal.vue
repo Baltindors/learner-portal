@@ -270,7 +270,92 @@
           </div>
 
           <div class="space-y-6">
-            <div v-for="q in activeQuestions" :key="q.id">
+            <!-- Special One-Time Profile Details Question (when Profession, Specialty, or Setting is missing) -->
+            <div
+              v-if="needsProfileDetails"
+              class="rounded-xl border border-sky-200 bg-sky-50/60 p-4 sm:p-5"
+            >
+              <div class="flex items-center gap-2 mb-1">
+                <span class="rounded bg-[#065184] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  One-Time Profile Update
+                </span>
+              </div>
+              <p class="text-[15px] font-semibold text-slate-900 leading-snug">
+                Please confirm your Profession, Specialty, and Practice Setting
+              </p>
+              <p class="mt-1 text-xs text-slate-600 mb-4">
+                This will be saved permanently to your Learner Profile so you won't need to answer it again.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="survey-profession" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Profession <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="survey-profession"
+                    v-model="profileForm.profession"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-[#065184]"
+                    @change="surveyError = ''"
+                  >
+                    <option value="">Select profession…</option>
+                    <option v-for="opt in profileOptions.professions" :key="opt" :value="opt">{{ opt }}</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="survey-specialty" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Specialty <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="survey-specialty"
+                    v-model="profileForm.specialty"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-[#065184]"
+                    @change="surveyError = ''"
+                  >
+                    <option value="">Select specialty…</option>
+                    <option v-for="opt in profileOptions.specialties" :key="opt" :value="opt">{{ opt }}</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="survey-setting" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Setting <span class="text-red-500">*</span>
+                  </label>
+                  <select
+                    id="survey-setting"
+                    v-model="profileForm.setting"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-[#065184]"
+                    @change="surveyError = ''"
+                  >
+                    <option value="">Select practice setting…</option>
+                    <option v-for="opt in profileOptions.settings" :key="opt" :value="opt">{{ opt }}</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Industry Exclusion Notice -->
+            <div
+              v-if="isIndustryUser"
+              class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+              role="status"
+            >
+              <p class="font-bold text-amber-950 mb-1">
+                {{ isAccredited ? 'Not Eligible for CME/CE Credit' : 'Survey Not Required' }}
+              </p>
+              <p class="text-xs leading-relaxed text-amber-900/90">
+                <template v-if="isAccredited">
+                  Because your practice setting is listed as <strong>Industry</strong>, you are not eligible to earn CME/CE credit for this activity and are excluded from completing the pre- and post-activity surveys. You may still participate in the educational content.
+                </template>
+                <template v-else>
+                  Because your practice setting is listed as <strong>Industry</strong>, you are excluded from completing the pre- and post-activity surveys. You may still participate in the educational content.
+                </template>
+              </p>
+            </div>
+
+            <template v-if="!isIndustryUser">
+              <div v-for="q in activeQuestions" :key="q.id">
               <p class="text-[15px] font-semibold text-slate-900 leading-snug mb-3">
                 {{ q.prompt }}
               </p>
@@ -305,6 +390,7 @@
                 </button>
               </div>
             </div>
+            </template>
           </div>
 
           <p v-if="surveyError" class="mt-4 text-xs font-medium text-red-600">
@@ -466,6 +552,12 @@ import { ref, computed, watch } from 'vue'
 import { useAuth } from '../../composables/useAuth'
 import { usePrismContext } from '../../composables/usePrismContext'
 import { useAccreditation } from '../../composables/useAccreditation'
+import { profileOptions } from '../../data/profileOptions'
+import {
+  mockApiSettings,
+  getStoredProfile,
+  saveProfileDetailsSync
+} from '../../services/profileApi'
 
 const props = defineProps({
   open: { type: Boolean, required: true },
@@ -503,6 +595,23 @@ const surveyAnswers = ref({})
 const surveyError = ref('')
 const calendarNotice = ref('')
 const shareNotice = ref('')
+const needsProfileDetails = ref(false)
+const profileForm = ref({
+  profession: '',
+  specialty: '',
+  setting: ''
+})
+
+const syncMissingProfileState = () => {
+  const stored = getStoredProfile()
+  const missing = !stored.profession || !stored.specialty || !stored.setting
+  needsProfileDetails.value = Boolean(mockApiSettings.enforceProfileInSurvey && missing)
+  profileForm.value = {
+    profession: stored.profession || '',
+    specialty: stored.specialty || '',
+    setting: stored.setting || ''
+  }
+}
 
 const calendarOptions = [
   { id: 'ical', label: 'iCal', headerBg: 'bg-red-500' },
@@ -560,12 +669,29 @@ const activeQuestions = computed(() =>
 
 const totalDots = computed(() => (props.isLive ? 3 : 2))
 
+const isIndustryUser = computed(() => profileForm.value.setting === 'Industry')
+
+const isProfileStepComplete = computed(() =>
+  Boolean(
+    profileForm.value.profession &&
+      profileForm.value.specialty &&
+      profileForm.value.setting
+  )
+)
+
 const surveyProgress = computed(() => {
-  const total = activeQuestions.value.length
+  if (isIndustryUser.value) {
+    if (!needsProfileDetails.value) return 100
+    return isProfileStepComplete.value ? 100 : 0
+  }
+  const questionCount = activeQuestions.value.length
+  const total = questionCount + (needsProfileDetails.value ? 1 : 0)
   if (!total) return 0
-  const answered = activeQuestions.value.filter(
+  const answeredQuestions = activeQuestions.value.filter(
     (q) => surveyAnswers.value[q.id] !== undefined
   ).length
+  const answered =
+    answeredQuestions + (needsProfileDetails.value && isProfileStepComplete.value ? 1 : 0)
   return Math.round((answered / total) * 100)
 })
 
@@ -598,6 +724,7 @@ watch(
       surveyAnswers.value = {}
       calendarNotice.value = ''
       shareNotice.value = ''
+      syncMissingProfileState()
       resetErrors()
     }
   }
@@ -640,6 +767,7 @@ const handleAuthSubmit = () => {
   emit('authenticated', { mode: mode.value, email: email.value })
 
   if (props.activity) {
+    syncMissingProfileState()
     step.value = 'survey'
     return
   }
@@ -648,12 +776,24 @@ const handleAuthSubmit = () => {
 }
 
 const handleSurveySubmit = () => {
-  const allAnswered = activeQuestions.value.every(
-    (q) => surveyAnswers.value[q.id] !== undefined
-  )
-  if (!allAnswered) {
-    surveyError.value = 'Please answer all survey questions to continue.'
+  if (needsProfileDetails.value && !isProfileStepComplete.value) {
+    surveyError.value = 'Please select your Profession, Specialty, and Practice Setting.'
     return
+  }
+
+  if (!isIndustryUser.value) {
+    const allAnswered = activeQuestions.value.every(
+      (q) => surveyAnswers.value[q.id] !== undefined
+    )
+    if (!allAnswered) {
+      surveyError.value = 'Please answer all survey questions to continue.'
+      return
+    }
+  }
+
+  if (needsProfileDetails.value) {
+    saveProfileDetailsSync(profileForm.value)
+    needsProfileDetails.value = false
   }
 
   if (props.isLive) {

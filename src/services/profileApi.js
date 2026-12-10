@@ -26,7 +26,8 @@ const SEED_PROFILE = {
 };
 
 export const mockApiSettings = reactive({
-  failRequests: false
+  failRequests: false,
+  enforceProfileInSurvey: true
 });
 
 export class ApiError extends Error {
@@ -90,4 +91,32 @@ export async function updateProfile(patch) {
 
 export function resetMockProfile() {
   localStorage.removeItem(STORAGE_KEY);
+}
+
+export function getStoredProfile() {
+  return readStore();
+}
+
+export function clearProfessionalDetails() {
+  const record = {
+    ...readStore(),
+    profession: null,
+    specialty: null,
+    setting: null,
+    updated_at: new Date().toISOString()
+  };
+  writeStore(record);
+  return record;
+}
+
+export function saveProfileDetailsSync({ profession, specialty, setting }) {
+  const record = {
+    ...readStore(),
+    profession: normalizeValue(profession),
+    specialty: normalizeValue(specialty),
+    setting: normalizeValue(setting),
+    updated_at: new Date().toISOString()
+  };
+  writeStore(record);
+  return record;
 }

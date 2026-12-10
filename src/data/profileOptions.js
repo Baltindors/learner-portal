@@ -15,6 +15,6 @@ export const settingsList = [
 
 export const profileOptions = {
   professions: [...professionsList, 'Nurse Practitioner', 'Other'],
-  specialties: [...therapeuticAreasList, 'Other'],
+  specialties: [...therapeuticAreasList, 'N/A', 'Other'],
   settings: settingsList
 };

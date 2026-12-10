@@ -46,12 +46,25 @@
       </fieldset>
 
       <fieldset class="mt-4">
-        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Mock API</legend>
-        <label class="flex items-center gap-2 cursor-pointer">
-          <input v-model="mockApiSettings.failRequests" type="checkbox" class="accent-[#277FCB]" />
-          <span class="text-slate-700">Simulate API failure</span>
-        </label>
-        <button type="button" class="mt-2 text-xs font-semibold text-[#277FCB] hover:underline" @click="resetData">Reset mock profile data</button>
+        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Mock API & Profile</legend>
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input v-model="mockApiSettings.failRequests" type="checkbox" class="accent-[#277FCB]" />
+            <span class="text-slate-700">Simulate API failure</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input v-model="mockApiSettings.enforceProfileInSurvey" type="checkbox" class="accent-[#277FCB]" />
+            <span class="text-slate-700">Prompt missing profile in survey</span>
+          </label>
+        </div>
+        <div class="mt-2 flex flex-col items-start gap-1">
+          <button type="button" class="text-xs font-semibold text-[#277FCB] hover:underline cursor-pointer" @click="clearProfileDetails">
+            Clear profession / specialty / setting
+          </button>
+          <button type="button" class="text-xs font-semibold text-[#277FCB] hover:underline cursor-pointer" @click="resetData">
+            Reset mock profile data
+          </button>
+        </div>
       </fieldset>
 
       <div class="mt-4 border-t border-slate-100 pt-3 space-y-1.5">
@@ -82,7 +95,7 @@ import { useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth';
 import { usePrismContext } from '../../composables/usePrismContext';
 import { useAccreditation } from '../../composables/useAccreditation';
-import { mockApiSettings, resetMockProfile } from '../../services/profileApi';
+import { mockApiSettings, resetMockProfile, clearProfessionalDetails } from '../../services/profileApi';
 
 const open = ref(false);
 const router = useRouter();
@@ -104,6 +117,10 @@ const setSession = (type) => {
   }
   logout();
   if (type === 'muid') setSoftLogin('a1b2c3d4e5');
+};
+
+const clearProfileDetails = () => {
+  clearProfessionalDetails();
 };
 
 const resetData = () => {
