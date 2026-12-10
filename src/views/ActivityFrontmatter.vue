@@ -8,7 +8,7 @@
           <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
           <span class="text-[9px] font-bold uppercase tracking-widest text-[#277FCB]">Overview</span>
         </a>
-        <a href="#cme" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
+        <a v-if="isAccredited" href="#cme" class="flex flex-col items-center gap-1 text-slate-400 hover:text-[#277FCB] transition-colors group">
           <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
           <span class="text-[9px] font-bold uppercase tracking-widest mt-1">CME</span>
         </a>
@@ -49,7 +49,7 @@
                 {{ activity.liveDate }} at {{ activity.liveStartTime }}
               </p>
               <div class="flex flex-wrap gap-3">
-                <span class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
+                <span v-if="isAccredited" class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
                     {{ activity.ceAmount }}
                 </span>
                 <span class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
@@ -76,7 +76,7 @@
             <div class="md:hidden block mb-6">
               <h1 class="text-2xl font-bold mb-4 text-slate-800">{{ activity.title }}</h1>
                <div class="flex flex-wrap gap-2">
-                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.ceAmount">{{ activity.ceAmount }}</span>
+                <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="isAccredited && activity.ceAmount">{{ activity.ceAmount }}</span>
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.releaseDate">Released: {{ activity.releaseDate }}</span>
                 <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full" v-if="activity.type">{{ activity.type }}</span>
               </div>
@@ -117,7 +117,7 @@
               </div>
 
               <!-- CME Information -->
-              <div id="cme" class="border border-slate-200 rounded-lg overflow-hidden">
+              <div v-if="isAccredited" id="cme" class="border border-slate-200 rounded-lg overflow-hidden">
                 <button @click="toggleSection('cme')" class="w-full flex items-center justify-between p-5 bg-white hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-4">
                     <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">02</span>
@@ -150,7 +150,7 @@
               <div id="faculty" class="border border-slate-200 rounded-lg overflow-hidden">
                 <button @click="toggleSection('faculty')" class="w-full flex items-center justify-between p-5 bg-white hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-4">
-                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">03</span>
+                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">{{ isAccredited ? '03' : '02' }}</span>
                     <h2 class="text-sm font-bold uppercase tracking-widest text-slate-800">Faculty</h2>
                   </div>
                   <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="{'rotate-180': openSections.faculty}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -210,7 +210,7 @@
               <div id="agenda" class="border border-slate-200 rounded-lg overflow-hidden">
                 <button @click="toggleSection('agenda')" class="w-full flex items-center justify-between p-5 bg-white hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-4">
-                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">04</span>
+                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">{{ isAccredited ? '04' : '03' }}</span>
                     <h2 class="text-sm font-bold uppercase tracking-widest text-slate-800">Agenda</h2>
                   </div>
                   <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="{'rotate-180': openSections.agenda}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
@@ -225,7 +225,7 @@
               <div id="goals" class="border border-slate-200 rounded-lg overflow-hidden">
                 <button @click="toggleSection('goals')" class="w-full flex items-center justify-between p-5 bg-white hover:bg-slate-50 transition-colors">
                   <div class="flex items-center gap-4">
-                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">05</span>
+                    <span class="w-8 h-8 rounded-full bg-[#EAF2F8] text-[#277FCB] font-bold text-xs flex items-center justify-center">{{ isAccredited ? '05' : '04' }}</span>
                     <h2 class="text-sm font-bold uppercase tracking-widest text-slate-800">Learning Objectives</h2>
                   </div>
                   <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="{'rotate-180': openSections.goals}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -279,7 +279,7 @@
                       <div class="font-bold text-slate-900">Free</div>
                     </div>
 
-                    <div v-if="activity.credits?.length" class="mb-5">
+                    <div v-if="isAccredited && activity.credits?.length" class="mb-5">
                       <div class="text-sm font-normal text-slate-600 mb-2">Continue Education Credits:</div>
                       <ul class="space-y-1.5 pl-4 text-xs text-slate-700">
                         <li v-for="credit in activity.credits" :key="credit.audience">
@@ -340,11 +340,11 @@
                       </svg>
                     </span>
                     <span class="flex-1 text-center text-sm pr-5">
-                      {{ isLiveActivity ? (isFullySignedIn || registeredActivityIds.has(activity.id) ? 'Enter Session' : 'Register') : 'Start Activity' }}
+                      {{ isLiveActivity ? (registeredActivityIds.has(activity.id) ? 'Registered · Enter Session' : 'Register') : 'Start Activity' }}
                     </span>
                   </button>
 
-                  <p class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
+                  <p v-if="isAccredited" class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
                     Click above to begin the activity and earn {{ activity.ceAmount }} credits.
                   </p>
 
@@ -392,8 +392,9 @@
     :participation-mode="activity?.participationMode || 'Virtual'"
     :live-schedule="activity?.liveSchedule || 'MONDAY, JANUARY 11, 2027 AT 06:00 PM EASTERN'"
     :initial-mode="registrationInitialMode"
+    :initial-step="registrationInitialStep"
     @close="isRegistrationModalOpen = false"
-    @authenticated="onAuthenticated"
+    @completed="onRegistrationCompleted"
   />
 </template>
 
@@ -403,6 +404,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { useActivities } from '../composables/useActivities';
 import { useAuth } from '../composables/useAuth';
 import { usePrismContext } from '../composables/usePrismContext';
+import { useAccreditation } from '../composables/useAccreditation';
 import { mockSegments } from '../data/activities';
 import RegistrationModal from '../components/auth/RegistrationModal.vue';
 
@@ -411,10 +413,12 @@ const router = useRouter();
 const { getActivityById, loadActivityAndPlay } = useActivities();
 const { isFullySignedIn, isSoftSignedIn, logout } = useAuth();
 const { isPrism } = usePrismContext();
+const { isAccredited } = useAccreditation();
 
 const activity = ref(null);
 const isRegistrationModalOpen = ref(false);
 const registrationInitialMode = ref('register');
+const registrationInitialStep = ref('auth');
 const registeredActivityIds = ref(new Set());
 const obfuscatedSoftEmail = 'l***z@primeinc.org';
 const showLocalTime = ref(false);
@@ -451,29 +455,30 @@ const enterActivity = () => {
 
 const startActivity = () => {
   if (!activity.value) return;
-  const alreadyAuthorized =
-    isFullySignedIn.value ||
-    isSoftSignedIn.value ||
-    registeredActivityIds.value.has(activity.value.id);
+  const alreadyCompleted = registeredActivityIds.value.has(activity.value.id);
+  const alreadySignedIn = isFullySignedIn.value || isSoftSignedIn.value;
 
-  if (alreadyAuthorized) {
+  if (alreadyCompleted) {
     enterActivity();
     return;
   }
 
   registrationInitialMode.value = 'register';
+  registrationInitialStep.value = alreadySignedIn ? 'survey' : 'auth';
   isRegistrationModalOpen.value = true;
 };
 
 const switchFromSoftLogin = () => {
   logout();
   registrationInitialMode.value = 'login';
+  registrationInitialStep.value = 'auth';
   isRegistrationModalOpen.value = true;
 };
 
-const onAuthenticated = () => {
-  if (activity.value) {
-    registeredActivityIds.value.add(activity.value.id);
+const onRegistrationCompleted = ({ isLive }) => {
+  if (!activity.value) return;
+  registeredActivityIds.value.add(activity.value.id);
+  if (!isLive) {
     enterActivity();
   }
 };

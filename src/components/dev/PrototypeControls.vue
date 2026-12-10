@@ -32,6 +32,20 @@
       </fieldset>
 
       <fieldset class="mt-4">
+        <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Accreditation</legend>
+        <div class="space-y-1.5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="proto-accreditation" :checked="isAccredited" class="accent-[#277FCB]" @change="setAccredited(true)" />
+            <span class="text-slate-700">Accredited</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="proto-accreditation" :checked="!isAccredited" class="accent-[#277FCB]" @change="setAccredited(false)" />
+            <span class="text-slate-700">Not accredited</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-4">
         <legend class="text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-2">Mock API</legend>
         <label class="flex items-center gap-2 cursor-pointer">
           <input v-model="mockApiSettings.failRequests" type="checkbox" class="accent-[#277FCB]" />
@@ -67,6 +81,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth';
 import { usePrismContext } from '../../composables/usePrismContext';
+import { useAccreditation } from '../../composables/useAccreditation';
 import { mockApiSettings, resetMockProfile } from '../../services/profileApi';
 
 const open = ref(false);
@@ -74,6 +89,7 @@ const router = useRouter();
 const prismActivityHref = router.resolve({ name: 'activity-frontmatter', params: { id: '9990' } }).href;
 const { session, setSoftLogin, loginFull, logout } = useAuth();
 const { isPrism, isPrismHost, setPrismContext } = usePrismContext();
+const { isAccredited, setAccredited } = useAccreditation();
 
 const sessionOptions = [
   { value: 'none', label: 'Signed out' },
