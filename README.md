@@ -9,6 +9,7 @@ A high-fidelity Vue 3 UI/UX prototyping tool built to align stakeholders and dev
 - [Project Overview & Scope](docs/project-overview.md) — Goals, stakeholder/developer intent, and in-scope vs. out-of-scope boundaries.
 - [Architecture & Directory Guide](docs/architecture.md) — Tech stack, folder structure, composable state management, and routing.
 - [Branding & PRISM Skinning](docs/branding-and-skinning.md) — How the dual-brand (Standard PRIME vs. PRISM Lite) toggle and prototype controls work.
+- [UI Glossary, Page Element Map & Business Flows](docs/ui-glossary-and-flows.md) — Maps domain terms (frontmatter, activity snapshot, CME, MUID soft login, surveys) to files and documents all prototype rules.
 
 ## Key Capabilities Demonstrated
 

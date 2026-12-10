@@ -1,0 +1,22 @@
+---
+description: Domain terminology map and core product rules for the Learner Portal prototype
+alwaysApply: true
+---
+
+# Domain Glossary & Product Rules
+
+## Terminology → Code Map
+- **Frontmatter page / activity overview:** `src/views/ActivityFrontmatter.vue` (`/activity/:id/info`)
+- **Activity Snapshot:** Sticky right-hand card (`lg:col-span-4`) in `ActivityFrontmatter.vue`
+- **PRIME LIVE / PRISM LIVE header:** Top strip in Activity Snapshot — live activities only (never podcasts); never says "PRIME" in PRISM mode
+- **CME elements (all 5):** Left-rail CME nav, hero/mobile CME pill, middle CME accordion, live snapshot credit breakdown, and credit disclosure under CTA — all gated by `useAccreditation()` (`isAccredited`)
+- **LS avatar / account menu:** `src/components/layout/UserAvatarMenu.vue` — only show `LS` when `isFullySignedIn`; otherwise show **Log in** button opening `RegistrationModal`
+- **Registration / Login / Survey / Confirmation modals:** `src/components/auth/RegistrationModal.vue`
+
+## Key Behavioral Rules
+- **Live vs. On-Demand:** Live activities run Auth → Registration Survey → Confirmation Modal (no social share in PRISM). On-demand activities run Auth → Pre-Activity Survey → enter player (no confirmation modal).
+- **MUID soft login:** Only activates on `activity-frontmatter` (not home page); shows obfuscated email disclaimer under the Activity Snapshot CTA with a switch-account action.
+- **Missing Profile Details in Survey:** If `profession`, `specialty` (includes `N/A`), or `setting` is missing, prompt once as the first survey section and permanently save to `mockLearnerProfile`.
+- **Industry setting (`setting === 'Industry'`):** Exclude from pre/post survey questions and show CME ineligibility notice when `isAccredited` is true.
+
+See `docs/ui-glossary-and-flows.md` for full details.
