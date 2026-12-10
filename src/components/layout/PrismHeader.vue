@@ -7,16 +7,15 @@
         <span class="sr-only">PRISM</span>
       </div>
 
-      <router-link
-        :to="{ name: 'learner-profile' }"
-        class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center font-bold text-xs hover:bg-white/25 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1f5e]"
-        aria-label="Learner Profile"
-        title="Learner Profile"
-      >LS</router-link>
+      <UserAvatarMenu
+        button-class="w-9 h-9 rounded-full bg-white/15 text-white flex items-center justify-center font-bold text-xs hover:bg-white/25 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b1f5e]"
+      />
     </div>
   </header>
 </template>
 
 <script setup>
+import UserAvatarMenu from './UserAvatarMenu.vue';
+
 const logoSrc = `${import.meta.env.BASE_URL}prism/prism-icon.png`;
 </script>

@@ -1,5 +1,66 @@
 export const mockActivities = [
   {
+    id: "27261",
+    code: "27DR261",
+    ceAmount: "1.0 CME/CE",
+    title: "Advancing ALK+ Metastatic NSCLC Care: A Regional Peer-to-Peer Session",
+    releaseDate: "11-Jan-27",
+    professions: ["Physician", "Physician Associate", "Nurse Practitioner", "Pharmacist", "Nurse"],
+    tags: ["Oncology", "Live", "Regional Peer-to-Peer Sessions", "2027"],
+    type: "Regional Peer-to-Peer Sessions",
+    isLive: true,
+    participationMode: "Virtual",
+    liveDate: "Monday, January 11, 2027",
+    liveStartTime: "6:00 PM Eastern",
+    liveSchedule: "MONDAY, JANUARY 11, 2027 AT 06:00 PM EASTERN",
+    duration: "1 hour",
+    therapeuticAreas: ["Oncology"],
+    progress: 0,
+    totalEpisodes: 1,
+    currentEpisode: 1,
+    inLibrary: false,
+    thumbnail: "https://media.primeinc.org/images/courses/27DR261.jpg?width=640&optimize=medium&auto=webp",
+    fundingDisclosure: "This activity is provided by PRIME Education. There is no fee to participate. This activity is supported by an educational grant from Pfizer Inc.",
+    overview: [
+      "Join this interactive, peer-to-peer session designed to advance precision care for patients with ALK-positive metastatic non-small cell lung cancer (mNSCLC).",
+      "In this live session bringing together regional oncology clinics, an NSCLC expert will guide you through biomarker testing guidelines and the latest first-line clinical trial data to optimize individualized ALK inhibitor selection. Through expert-led discussions, you will gain evidence-based strategies to proactively monitor, manage, and dose-modify adverse events to preserve treatment continuity.",
+      "Don't miss this opportunity for a collaborative peer-to-peer exchange to bridge local practice gaps through sustainable solutions! Plus, you will gain access to a downloadable toolkit featuring provider- and patient-facing resources to improve testing, patient education, and ALK+ mNSCLC management in your practice."
+    ],
+    credits: [
+      { amount: "1.0 CME/CE", audience: "Physicians", accreditor: "ACCME" },
+      { amount: "1.0 CME/CE", audience: "Physician Associates", accreditor: "AAPA" },
+      { amount: "1.0 CH/CE", audience: "Nurse Practitioners", accreditor: "AANP" },
+      { amount: "1.0 CPE", audience: "Pharmacists", accreditor: "ACPE" },
+      { amount: "1.0 CNE", audience: "Nurses", accreditor: "ANCC" }
+    ],
+    faculty: [
+      {
+        name: "Alice T. Shaw, MD, PhD",
+        role: "Speaker",
+        bio: "Chair, Department of Medical Oncology, Dana-Farber Cancer Institute · Professor of Medicine, Harvard Medical School · Boston, MA",
+        photo: "https://randomuser.me/api/portraits/women/44.jpg"
+      },
+      {
+        name: "Alberto Chiappori, MD",
+        role: "Panelist",
+        bio: "Medical Oncology, Thoracic Oncology Program · H. Lee Moffitt Cancer Center and Research Institute · Tampa, FL",
+        photo: "https://randomuser.me/api/portraits/men/32.jpg"
+      },
+      {
+        name: "Adewale A Fawole, MD",
+        role: "Moderator",
+        bio: "Attending Physician · Florida Cancer Specialists & Research Institute · The Villages & Leesburg, FL",
+        photo: "https://randomuser.me/api/portraits/men/65.jpg"
+      },
+      {
+        name: "Jeffrey A Bubis, DO",
+        role: "Moderator",
+        bio: "Hematologist/Oncologist · Florida Cancer Specialists · Fleming Island, FL",
+        photo: "https://randomuser.me/api/portraits/men/52.jpg"
+      }
+    ]
+  },
+  {
     id: "10006",
     code: "54PC255",
     ceAmount: "0.25 CE",

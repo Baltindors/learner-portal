@@ -1,0 +1,14 @@
+---
+description: Core project context and scope boundaries for the Learner Portal UI prototype
+alwaysApply: true
+---
+
+# Learner Portal Prototype Context
+
+This repository is a **high-fidelity UI/UX prototyping tool** for stakeholders and developers.
+
+- **Primary goal:** Showcase look, feel, layout variations, navigation, and realistic interactive workflows for the new Learner Portal and PRISM branding/skinning.
+- **LMS is out of scope:** In production, all content, learner data, auth, and brand flags come from **Admin 2 (LMS)**. Do not build real backend integrations, auth servers, or production API clients here.
+- **Self-contained mocks:** Drive all views from local mock data (`src/data/`) and mock services (`src/services/`) so demos work offline and on static hosting (GitHub Pages).
+- **Stakeholder-friendly demos:** Keep new flows, states, and UI variations easy to trigger via `src/components/dev/PrototypeControls.vue` or URL query parameters.
+- **Reference docs:** See `docs/project-overview.md`, `docs/architecture.md`, and `docs/branding-and-skinning.md` for full context.

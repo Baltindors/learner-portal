@@ -59,7 +59,10 @@ router.beforeEach((to, from) => {
 
   const { muid, ...query } = to.query
   if (muid !== undefined) {
-    if (typeof muid === 'string' && muid) setSoftLogin(muid)
+    // MUID soft login only applies when entering via an activity frontmatter overview email link
+    if (to.name === 'activity-frontmatter' && typeof muid === 'string' && muid) {
+      setSoftLogin(muid)
+    }
     return { path: to.path, query, hash: to.hash, replace: true }
   }
 

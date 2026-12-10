@@ -1,0 +1,13 @@
+---
+description: Conventions for local mock data, mock services, and PrototypeControls
+globs: src/{data,services,composables,components/dev}/**/*
+alwaysApply: false
+---
+
+# Mock Data & Prototype Controls
+
+All data in this prototype stands in for **Admin 2 (LMS)** data, which is out of scope.
+
+- **Mock data (`src/data/`):** Keep datasets structured, realistic, and clearly commented when mirroring Admin 2 contracts (e.g., `mockProjectFlags` in `src/data/projectFlags.js`).
+- **Mock services (`src/services/`):** Simulate realistic async behavior (loading states, optional failure toggles like `mockApiSettings.failRequests`, and reset helpers) so stakeholders can see skeletons, validation, and error banners.
+- **Prototype controls (`src/components/dev/PrototypeControls.vue`):** When adding a major new UI variation, session state, or brand flag, expose a clean toggle or quick-launch link in `PrototypeControls.vue`.

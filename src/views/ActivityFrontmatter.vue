@@ -42,9 +42,12 @@
 
           <div class="relative z-10 flex flex-col justify-center py-6 px-10">
             <div class="max-w-xl">
-              <h1 class="font-['Inter'] text-2xl md:text-3xl font-extrabold tracking-tight text-[#0F172A] mb-6 leading-tight">
+              <h1 class="font-['Inter'] text-2xl md:text-3xl font-extrabold tracking-tight text-[#0F172A] mb-3 leading-tight">
                 {{ activity.title }}
               </h1>
+              <p v-if="isLiveActivity && activity.liveDate" class="text-sm font-medium text-slate-600 mb-5">
+                {{ activity.liveDate }} at {{ activity.liveStartTime }}
+              </p>
               <div class="flex flex-wrap gap-3">
                 <span class="bg-[#065184] text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1.5 rounded shadow-sm">
                     {{ activity.ceAmount }}
@@ -86,7 +89,7 @@
               </div>
               <div>
                 <span class="font-bold text-slate-800 uppercase tracking-wider text-xs block mb-1">Funding Disclosure</span>
-                This activity is provided by PRIME Education. There is no fee to participate. This activity is supported by educational grants from PRIME Education.
+                {{ activity.fundingDisclosure || 'This activity is provided by PRIME Education. There is no fee to participate. This activity is supported by educational grants from PRIME Education.' }}
               </div>
             </div>
 
@@ -102,9 +105,14 @@
                   </div>
                   <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="{'rotate-180': openSections.overview}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                 </button>
-                <div v-show="openSections.overview" class="p-6 pt-0 text-sm text-slate-600 space-y-4 border-t border-slate-100 bg-white">
-                  <p><strong>Intended Audience:</strong> Oncologists, surgeons, radiologists, and their clinical teams (including NPs/PAs, nurses, and pharmacists) caring for patients with early-stage NSCLC.</p>
-                  <p>As multimodal treatment options for resectable NSCLC expand, oncology teams face growing complexity in multidisciplinary care and adverse event management. In this podcast, expert faculty explore the practical integration of systemic therapies into treatment planning for resectable NSCLC.</p>
+                <div v-show="openSections.overview" class="p-6 pt-4 text-sm text-slate-600 space-y-4 border-t border-slate-100 bg-white">
+                  <template v-if="activity.overview?.length">
+                    <p v-for="(paragraph, idx) in activity.overview" :key="idx">{{ paragraph }}</p>
+                  </template>
+                  <template v-else>
+                    <p><strong>Intended Audience:</strong> Oncologists, surgeons, radiologists, and their clinical teams (including NPs/PAs, nurses, and pharmacists) caring for patients with early-stage NSCLC.</p>
+                    <p>As multimodal treatment options for resectable NSCLC expand, oncology teams face growing complexity in multidisciplinary care and adverse event management. In this podcast, expert faculty explore the practical integration of systemic therapies into treatment planning for resectable NSCLC.</p>
+                  </template>
                 </div>
               </div>
 
@@ -148,7 +156,25 @@
                   <svg class="w-5 h-5 text-slate-400 transform transition-transform" :class="{'rotate-180': openSections.faculty}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                 </button>
                 <div v-show="openSections.faculty" class="p-6 pt-4 text-sm text-slate-600 border-t border-slate-100 bg-white">
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div v-if="activity.faculty?.length" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div
+                      v-for="member in activity.faculty"
+                      :key="member.name"
+                      class="flex gap-4 border border-slate-100 p-4 rounded hover:shadow-sm transition-shadow"
+                    >
+                      <img
+                        :src="member.photo"
+                        :alt="member.name"
+                        class="w-14 h-14 rounded-md object-cover flex-shrink-0 bg-slate-200"
+                      />
+                      <div>
+                        <div class="font-bold text-slate-800 mb-0.5">{{ member.name }}</div>
+                        <div class="text-[9px] font-bold uppercase tracking-wider text-[#277FCB] mb-1">{{ member.role }}</div>
+                        <div class="text-xs text-slate-500 leading-snug">{{ member.bio }}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-else class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Faculty Card 1 -->
                     <div class="flex gap-4 border border-slate-100 p-4 rounded hover:shadow-sm transition-shadow">
                       <div class="w-12 h-12 bg-slate-200 rounded-md flex-shrink-0"></div>
@@ -221,41 +247,126 @@
 
           <!-- Right Column (Snapshot Card) -->
           <div class="lg:col-span-4">
-            <div class="sticky top-8"> 
-              <div class="rounded-lg overflow-hidden shadow-lg border border-slate-200 bg-white flex flex-col">
-                
-                <div class="bg-[#065184] text-white p-4">
-                  <h3 class="font-bold text-sm tracking-widest uppercase">Activity Snapshot</h3>
+            <div class="sticky top-8">
+              <div class="rounded-lg overflow-hidden shadow-sm border border-slate-300 bg-white flex flex-col">
+
+                <div
+                  v-if="isLiveActivity"
+                  class="bg-[#f8f9fa] border-b border-slate-100 px-5 py-3.5 flex items-center justify-center"
+                >
+                  <div class="flex items-center gap-2.5 w-full max-w-[260px] justify-center">
+                    <span class="h-[3px] flex-1 rounded-full bg-gradient-to-r from-transparent to-[#00AEEF]"></span>
+                    <span class="text-xl tracking-wide leading-none flex items-baseline gap-1.5">
+                      <span v-if="!isPrism" class="font-semibold text-slate-900">PRIME</span>
+                      <span v-else class="font-semibold text-slate-900">PRISM</span>
+                      <span class="font-bold text-[#00AEEF]">LIVE</span>
+                    </span>
+                    <span class="h-[3px] flex-1 rounded-full bg-gradient-to-l from-transparent to-[#00AEEF]"></span>
+                  </div>
                 </div>
-                
+
                 <div class="p-6">
-                  <div class="grid grid-cols-[110px_1fr] gap-y-4 gap-x-4 text-sm mb-8">
-                    <div class="font-semibold text-slate-700">Activity Type:</div>
-                    <div class="text-slate-600">{{ activity.type }}</div>
-                    
-                    <div class="font-semibold text-slate-700">Release Date:</div>
-                    <div class="text-slate-600">{{ activity.releaseDate }}</div>
-                    
-                    <div class="font-semibold text-slate-700">Expiration Date:</div>
-                    <div class="text-slate-600">Feb 26, 2027</div>
+                  <!-- Live Activity Snapshot Fields -->
+                  <template v-if="isLiveActivity">
+                    <div class="grid grid-cols-[130px_1fr] gap-y-3 gap-x-3 text-sm mb-4">
+                      <div class="font-normal text-slate-600">Activity Type:</div>
+                      <div class="font-bold text-slate-900">{{ activity.type }}</div>
 
-                    <div class="font-semibold text-slate-700">Activity Price:</div>
-                    <div class="text-slate-600 text-[#03C84F] font-bold">Free</div>
+                      <div class="font-normal text-slate-600">Participation Mode:</div>
+                      <div class="font-bold text-slate-900">{{ activity.participationMode || 'Virtual' }}</div>
 
-                    <div class="font-semibold text-slate-700">Duration:</div>
-                    <div class="text-slate-600">{{ activity.duration || '15:00' }} mins</div>
+                      <div class="font-normal text-slate-600">Total Price:</div>
+                      <div class="font-bold text-slate-900">Free</div>
+                    </div>
+
+                    <div v-if="activity.credits?.length" class="mb-5">
+                      <div class="text-sm font-normal text-slate-600 mb-2">Continue Education Credits:</div>
+                      <ul class="space-y-1.5 pl-4 text-xs text-slate-700">
+                        <li v-for="credit in activity.credits" :key="credit.audience">
+                          {{ credit.amount }} for <strong class="font-bold text-slate-900">{{ credit.audience }}</strong>
+                          <span class="text-[#1a66b3]"> ({{ credit.accreditor }})</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="grid grid-cols-[130px_1fr] gap-y-3 gap-x-3 text-sm mb-7 items-center">
+                      <div class="font-normal text-slate-600">Duration:</div>
+                      <div class="font-bold text-slate-900">{{ activity.duration }}</div>
+
+                      <div class="font-normal text-slate-600">Date:</div>
+                      <div class="font-bold text-slate-900">{{ activity.liveDate }}</div>
+
+                      <div class="font-normal text-slate-600">Start Time:</div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-slate-900">
+                          {{ showLocalTime ? localStartTime : activity.liveStartTime }}
+                        </span>
+                        <button
+                          type="button"
+                          class="rounded-full bg-[#1976d2] hover:bg-[#1565c0] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
+                          @click="showLocalTime = !showLocalTime"
+                        >
+                          {{ showLocalTime ? 'Show Eastern' : 'Show My Time' }}
+                        </button>
+                      </div>
+                    </div>
+                  </template>
+
+                  <!-- On-Demand Activity Snapshot Fields -->
+                  <div v-else class="grid grid-cols-[130px_1fr] gap-y-3.5 gap-x-3 text-[15px] mb-7">
+                    <div class="font-normal text-slate-600">Activity Type:</div>
+                    <div class="font-bold text-slate-900">{{ activity.type }}</div>
+
+                    <div class="font-normal text-slate-600">Release Date:</div>
+                    <div class="font-bold text-slate-900">{{ activity.releaseDate }}</div>
+
+                    <div class="font-normal text-slate-600">Expiration Date:</div>
+                    <div class="font-bold text-slate-900">Feb 26, 2027</div>
+
+                    <div class="font-normal text-slate-600">Activity Price:</div>
+                    <div class="font-bold text-slate-900">Free</div>
+
+                    <div class="font-normal text-slate-600">Duration:</div>
+                    <div class="font-bold text-slate-900">{{ activity.duration || '15:00' }} mins</div>
                   </div>
 
-                  <button @click="startActivity" class="w-full bg-[#185542] hover:bg-[#124231] text-white font-bold tracking-widest uppercase py-4 rounded transition-colors flex items-center justify-center gap-2 shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7-7" />
-                    </svg>
-                    Start Activity
+                  <button
+                    @click="startActivity"
+                    class="w-full bg-[#215B21] hover:bg-[#194719] text-white font-bold tracking-wider uppercase p-2 rounded-xl transition-colors flex items-center shadow-md cursor-pointer"
+                  >
+                    <span class="w-11 h-11 rounded-lg bg-white text-[#215B21] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                    <span class="flex-1 text-center text-sm pr-5">
+                      {{ isLiveActivity ? (isFullySignedIn || registeredActivityIds.has(activity.id) ? 'Enter Session' : 'Register') : 'Start Activity' }}
+                    </span>
                   </button>
-                  
-                  <p class="text-[10px] text-center text-slate-400 mt-4 leading-tight">
+
+                  <p class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
                     Click above to begin the activity and earn {{ activity.ceAmount }} credits.
                   </p>
+
+                  <div
+                    v-if="isSoftSignedIn"
+                    class="mt-5 rounded-lg border border-sky-200 bg-sky-50/80 px-3.5 py-3 text-xs text-slate-700"
+                    role="status"
+                  >
+                    <p class="leading-snug">
+                      Continuing via email link as
+                      <span class="font-semibold text-slate-900">{{ obfuscatedSoftEmail }}</span>.
+                    </p>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <button
+                        type="button"
+                        class="font-semibold text-[#065184] underline hover:text-[#277FCB] cursor-pointer"
+                        @click="switchFromSoftLogin"
+                      >
+                        Not you? Sign in with another account
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -272,19 +383,53 @@
       <div class="text-slate-400 font-bold uppercase tracking-widest text-xs">Loading Activity...</div>
     </div>
   </div>
+
+  <RegistrationModal
+    :open="isRegistrationModalOpen"
+    :activity="activity"
+    :is-live="isLiveActivity"
+    :is-on-demand="isOnDemandActivity"
+    :participation-mode="activity?.participationMode || 'Virtual'"
+    :live-schedule="activity?.liveSchedule || 'MONDAY, JANUARY 11, 2027 AT 06:00 PM EASTERN'"
+    :initial-mode="registrationInitialMode"
+    @close="isRegistrationModalOpen = false"
+    @authenticated="onAuthenticated"
+  />
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useActivities } from '../composables/useActivities';
+import { useAuth } from '../composables/useAuth';
+import { usePrismContext } from '../composables/usePrismContext';
 import { mockSegments } from '../data/activities';
+import RegistrationModal from '../components/auth/RegistrationModal.vue';
 
 const route = useRoute();
 const router = useRouter();
 const { getActivityById, loadActivityAndPlay } = useActivities();
+const { isFullySignedIn, isSoftSignedIn, logout } = useAuth();
+const { isPrism } = usePrismContext();
 
 const activity = ref(null);
+const isRegistrationModalOpen = ref(false);
+const registrationInitialMode = ref('register');
+const registeredActivityIds = ref(new Set());
+const obfuscatedSoftEmail = 'l***z@primeinc.org';
+const showLocalTime = ref(false);
+const localStartTime = computed(() => {
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+  return `6:00 PM (${tz})`;
+});
+
+const isLiveActivity = computed(() => {
+  if (activity.value?.isLive) return true;
+  const type = (activity.value?.type || '').toLowerCase();
+  return Boolean(type) && !type.includes('podcast') && (type.includes('live') || type.includes('webinar') || type.includes('session'));
+});
+
+const isOnDemandActivity = computed(() => !isLiveActivity.value);
 
 const openSections = ref({
   overview: true,
@@ -297,10 +442,39 @@ const toggleSection = (section) => {
   openSections.value[section] = !openSections.value[section];
 };
 
-const startActivity = () => {
+const enterActivity = () => {
   if (activity.value) {
     loadActivityAndPlay(activity.value);
     router.push({ name: 'activity', params: { id: activity.value.id } });
+  }
+};
+
+const startActivity = () => {
+  if (!activity.value) return;
+  const alreadyAuthorized =
+    isFullySignedIn.value ||
+    isSoftSignedIn.value ||
+    registeredActivityIds.value.has(activity.value.id);
+
+  if (alreadyAuthorized) {
+    enterActivity();
+    return;
+  }
+
+  registrationInitialMode.value = 'register';
+  isRegistrationModalOpen.value = true;
+};
+
+const switchFromSoftLogin = () => {
+  logout();
+  registrationInitialMode.value = 'login';
+  isRegistrationModalOpen.value = true;
+};
+
+const onAuthenticated = () => {
+  if (activity.value) {
+    registeredActivityIds.value.add(activity.value.id);
+    enterActivity();
   }
 };
 

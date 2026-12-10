@@ -1,0 +1,15 @@
+---
+description: Vue 3, Tailwind CSS, and JavaScript conventions for the Learner Portal prototype
+globs: **/*.{vue,js}
+alwaysApply: false
+---
+
+# Vue & Frontend Conventions
+
+- **Vue 3 SFCs:** Use `<script setup>` with the Composition API. Avoid Options API.
+- **State management:** Use lightweight module-scoped composables in `src/composables/` (e.g., `useActivities`, `useAuth`, `usePrismContext`). Do not add Pinia or Vuex.
+- **Styling:** Use Tailwind CSS utility classes (loaded via CDN in `index.html`). Keep layouts responsive and visually polished for stakeholder reviews.
+- **Imports & Formatting:**
+  - Use the `@/` alias for `src/` when helpful.
+  - Follow `.prettierrc.json`: single quotes, no semicolons, 100-char print width.
+- **Routing:** Lazy-load route views in `src/router/index.js` (`() => import(...)`) and respect `base: '/learner-portal/'` for GitHub Pages compatibility.

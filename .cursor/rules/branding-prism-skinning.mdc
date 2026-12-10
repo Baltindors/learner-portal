@@ -1,0 +1,16 @@
+---
+description: Dual-brand (Standard PRIME vs. PRISM Lite) skinning conventions
+alwaysApply: true
+---
+
+# Dual-Brand Skinning (PRIME & PRISM)
+
+This app supports **two distinct brands** (Standard PRIME and PRISM Lite) within the same codebase, mirroring a simple variable toggle from Admin 2 (LMS).
+
+- Always read brand state from `usePrismContext()` (`src/composables/usePrismContext.js`):
+  ```javascript
+  const { isPrism } = usePrismContext()
+  ```
+- Never hardcode PRIME-only assumptions in shared layout or navigation components; branch cleanly on `isPrism` or provide dedicated brand components (e.g., `PrismHeader`/`PrismFooter` vs. `AppHeader`/`AppFooter`).
+- Preserve brand context across navigation and redirects (e.g., pass `context: 'prism'` when redirecting to login while `isPrism` is true).
+- Keep brand variations testable via the **Context** toggle in `src/components/dev/PrototypeControls.vue` and `?context=prism` / `?context=prime` query params.
