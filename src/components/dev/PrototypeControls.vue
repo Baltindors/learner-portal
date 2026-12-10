@@ -81,6 +81,9 @@
         <a :href="supporterPreviewHref" target="_blank" rel="noopener" class="block text-xs font-semibold text-[#277FCB] hover:underline">
           Open via supporter preview link (new tab)
         </a>
+        <router-link to="/live/dr-48dr2614-hybrid" class="block text-xs font-semibold text-[#277FCB] hover:underline">
+          Preview 404 Page Not Found
+        </router-link>
       </div>
     </div>
 

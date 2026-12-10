@@ -38,7 +38,12 @@ const router = createRouter({
       name: 'your-center',
       component: () => import('../views/YourCenterView.vue')
     },
-    ...withPrefix(profileRoutes)
+    ...withPrefix(profileRoutes),
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/NotFoundView.vue')
+    }
   ],
   scrollBehavior() {
     return { top: 0, behavior: 'smooth' }
