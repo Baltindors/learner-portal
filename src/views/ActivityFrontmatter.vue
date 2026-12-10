@@ -555,8 +555,19 @@
                     </span>
                   </button>
 
-                  <p v-if="isAccredited && !isSupporterPreview && !(isLiveActivity && isRegisteredForLive)" class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
+                  <p v-if="isAccredited && !isSupporterPreview && !(isLiveActivity && isRegisteredForLive) && (isFullySignedIn || isSoftSignedIn)" class="text-xs text-center text-slate-600 mt-5 leading-relaxed">
                     Click above to begin the activity and earn {{ activity.ceAmount }} credits.
+                  </p>
+
+                  <p
+                    v-if="!isFullySignedIn && !isSoftSignedIn && !isSupporterPreview && !(isLiveActivity && isRegisteredForLive)"
+                    class="text-xs text-center text-slate-600 mt-5 leading-relaxed"
+                  >
+                    You'll create a free {{ isPrism ? 'PRISM' : 'PRIME' }} account to {{ isLiveActivity ? 'register' : 'participate' }}. You'll agree to the {{ isPrism ? 'PRISM' : 'PRIME' }}
+                    <a href="#" class="text-[#1a66b3] underline hover:text-[#065184]" @click.prevent>Privacy Policy</a>
+                    and
+                    <a href="#" class="text-[#1a66b3] underline hover:text-[#065184]" @click.prevent>Terms of Use</a>
+                    in the next step.
                   </p>
 
                   <div
