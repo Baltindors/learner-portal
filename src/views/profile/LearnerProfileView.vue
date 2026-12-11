@@ -12,6 +12,16 @@
           <li aria-current="page" class="font-semibold text-slate-700">Learner Profile</li>
         </ol>
       </nav>
+      <nav v-else-if="prismBackTarget" aria-label="Breadcrumb" class="mb-4">
+        <button
+          type="button"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-[#277FCB] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#277FCB] cursor-pointer"
+          @click="router.back()"
+        >
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+          Back to Activity
+        </button>
+      </nav>
 
       <header class="mb-8">
         <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-[#065184]">Learner Profile</h1>
@@ -68,7 +78,7 @@
 
 <script setup>
 import { ref, reactive, computed, watch, onMounted, onBeforeUnmount } from 'vue';
-import { onBeforeRouteLeave } from 'vue-router';
+import { onBeforeRouteLeave, useRouter } from 'vue-router';
 import { useAuth } from '../../composables/useAuth';
 import { usePrismContext } from '../../composables/usePrismContext';
 import { useLearnerProfile } from '../../composables/useLearnerProfile';
@@ -80,8 +90,17 @@ import HelpfulInfoCard from '../../components/profile/HelpfulInfoCard.vue';
 import ErrorBanner from '../../components/ui/ErrorBanner.vue';
 import ToastSnackbar from '../../components/ui/ToastSnackbar.vue';
 
+const router = useRouter();
 const { isFullySignedIn, logout } = useAuth();
 const { isPrism } = usePrismContext();
+
+const prismBackTarget = computed(() => {
+  if (!isPrism.value) return null;
+  const backPath = window.history.state?.back;
+  if (typeof backPath !== 'string') return null;
+  const resolved = router.resolve(backPath);
+  return resolved.name === 'activity' || resolved.name === 'activity-frontmatter' ? backPath : null;
+});
 
 const mode = computed(() => (isPrism.value ? PROFILE_MODES.PRISM : PROFILE_MODES.PRIME));
 const schema = computed(() => getProfileSchema(mode.value));
